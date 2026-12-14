@@ -13,8 +13,8 @@
 [t= 0.0s] Aplikasi menyimpan session token: versi_terakhir = 2
 [t= 0.5s] Pelanggan memesan makanan Rp45,000 lewat Bandung, membawa token versi 2
 [t= 0.5s] Bandung: versi lokal 1 < token 2 -> data basi, tunggu replikasi (maks 3.0s)
-[t= 2.0s] Bandung: replikasi dari Jakarta tiba -> saldo pelanggan-42 = Rp70,000 (versi 2)[t= 2.0s] Bandung: saldo terbaca Rp70,000 (versi 2) >= Rp45,000 -> PESANAN DITERIMA
-
+[t= 2.0s] Bandung: replikasi dari Jakarta tiba -> saldo pelanggan-42 = Rp70,000 (versi 2)
+[t= 2.0s] Bandung: saldo terbaca Rp70,000 (versi 2) >= Rp45,000 -> PESANAN DITERIMA
 
 ========== Skenario 3: Read-Your-Writes, batas tunggu 0,5 s (diteruskan ke Jakarta) ==========
 [t= 0.0s] Pelanggan top-up Rp50.000 lewat Jakarta (saldo awal Rp20.000)

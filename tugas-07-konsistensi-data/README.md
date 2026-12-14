@@ -80,7 +80,7 @@ Kenapa tidak dibuat **sequential penuh untuk semua operasi**, yaitu setiap baca 
    - Jika batas waktu terlewati, baca **diteruskan** ke home region (Jakarta) yang pasti punya versi terbaru.
 5. **Pemotongan saldo** saat pesanan diterima tetap dikirim ke home region (poin 1). Replika Bandung hanya membantu membaca, tidak memotong saldo sendiri.
 
-Solusi ini konkret karena hanya butuh satu kolom versi di tabel saldo, satu field token di aplikasi, dan satu pengecekan `if` di server baca. Hasil simulasi (`bukti/output_simulasi.txt`):
+Solusi ini konkret karena hanya butuh satu kolom versi di tabel saldo, satu field token di aplikasi, dan satu pengecekan `if` di server baca. Hasil simulasi (`bukti/output_simulasi.txt`, screenshot terminal di `bukti/01_inconsistent_read_vs_read_your_writes.png`):
 
 | Skenario | Saldo terbaca di Bandung | Hasil pesanan | Waktu respons |
 |---|---|---|---|
