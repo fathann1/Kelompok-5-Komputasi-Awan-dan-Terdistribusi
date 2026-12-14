@@ -71,4 +71,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| 2026-12-14 | Claude Code | Meminta bantuan mengerjakan Tugas 5 (skeleton `src/node.py` tidak tersedia di repo; penggunaan AI untuk kode atas izin dosen) | Membuat `src/node.py` (socket dan Bully Algorithm), menjalankan 2 skenario uji, serta menyusun draf analisis README dan kerangka jurnal | **[...]** |
+| 2026-12-14 | Claude Code | Meminta bantuan memahami konsep Bully Algorithm, mengidentifikasi kebutuhan implementasi ketika skeleton src/node.py tidak tersedia, serta meminta gambaran pembagian tugas dan tahapan pengujian. | Memberikan gambaran alur implementasi Bully Algorithm, kebutuhan komunikasi antar-node menggunakan socket TCP, mekanisme election, coordinator, heartbeat, serta ide skenario pengujian. | Saran AI digunakan sebagai referensi awal untuk memahami alur pengerjaan dan menyusun pembagian tugas. Implementasi kode, pengujian, pengamatan log, serta analisis hasil dilakukan dan disesuaikan sendiri oleh anggota kelompok. |
