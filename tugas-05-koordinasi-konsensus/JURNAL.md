@@ -53,17 +53,17 @@
 - Node 5 dinyalakan lagi setelah Node 4 menjadi leader (`bukti/log_uji_tambahan_node5_hidup_lagi.txt`): Node 5 langsung memulai election, tidak ada node di atasnya, lalu mem-broadcast `COORDINATOR`. Dalam ±1 s semua node mencatat `leader sekarang Node 5`. Jadi Node 5 **merebut kembali** posisi leader ("bully"), walaupun Node 4 masih sehat.
 
 ## Review Silang
-* **[nama] mengomentari bagian [nama] (infrastruktur socket):**
-  **[isi komentar]**
+* *Muhammad Rajwa Al Fathan Koessaputra mengomentari bagian Gusti Rifan (infrastruktur socket):*
+  Format pesan satu baris JSON {"type", "from"} per koneksi sederhana dan mudah dibaca. Pengirim yang menunggu satu baris balasan juga membuat OK dan ALIVE langsung bisa dipakai sebagai respons tanpa mekanisme tambahan. Penambahan lock pada fungsi log menyelesaikan masalah baris log yang tercampur antar thread, dan itu terlihat dari log gabungan yang rapi. Saran: timeout koneksi ke node yang mati (±2 s di Windows) sebaiknya dibuat eksplisit dan lebih pendek, misalnya 0,5 s, supaya jeda tanpa leader di skenario 2 bisa berkurang.
 
-* **[nama] mengomentari bagian [nama] (on_message & start_election):**
-  **[isi komentar]**
+* *Gusti Rifan mengomentari bagian Gde Andika Ananta Putra (on_message & start_election):*
+  Alurnya sesuai aturan Bully: ELECTION dibalas OK lalu node ikut election, dan COORDINATOR dari node ber-ID lebih kecil memicu election baru. Pengecekan apakah COORDINATOR sudah datang sebelum masuk mode menunggu menyelesaikan kasus log "tunggu COORDINATOR" yang keliru. Saran: pada skenario 1 ada 11 ELECTION. Node bisa diberi penanda "election sedang berjalan" supaya tidak memulai election baru untuk setiap ELECTION yang masuk. Ini mengurangi pesan tanpa mengubah hasilnya.
 
-* **[nama] mengomentari bagian [nama] (declare_leader & monitor_leader):**
-  **[isi komentar]**
+* *Gde Andika Ananta Putra mengomentari bagian Dyandra Alifyan Nugroho (declare_leader & monitor_leader):*
+  declare_leader jelas: node mencatat dirinya sebagai leader lalu mem-broadcast COORDINATOR ke semua node. Heartbeat PING tiap 2 detik cukup masuk akal untuk simulasi dan hasilnya terlihat jelas di log skenario 2. Saran: monitor_leader sekarang menganggap leader mati setelah satu PING gagal. Di jaringan nyata ini bisa memicu election yang tidak perlu, jadi sebaiknya ada retry sekali sebelum menyatakan leader mati. Untuk simulasi localhost cara sekarang masih bisa diterima.
 
-* **[nama] mengomentari bagian [nama] (pengujian & analisis):**
-  **[isi komentar]**
+* *Dyandra Alifyan Nugroho mengomentari bagian Muhammad Rajwa Al Fathan Koessaputra (pengujian & analisis):*
+  Tabel hasil skenario, timestamp, dan cuplikan log skenario 2 jelas, dan analisisnya dikaitkan ke masalah FoodGo, bukan definisi umum. Uji tambahan Node 5 hidup lagi mendukung argumen bahwa leader ditentukan ID, bukan kondisi node. Saran: tambahkan cuplikan log untuk skenario 1 supaya seimbang dengan skenario 2. Angka 11 ELECTION/20 COORDINATOR dan 6/3 perlu dicek ulang terhadap log_gabungan.txt dengan grep -c. Klaim split-brain sebaiknya diberi catatan bahwa itu kelemahan teoretis yang tidak teramati di simulasi localhost.
 
 ## Log Penggunaan AI (Level 2)
 
