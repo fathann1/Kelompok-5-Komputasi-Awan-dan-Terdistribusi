@@ -1,0 +1,11 @@
+[22:20:39.816] [Node 1] hidup di port 5001
+[22:20:40.816] [Node 1] mulai ELECTION -> kirim ke Node [2, 3, 4, 5]
+[22:20:41.838] [Node 1] dapat OK dari Node [2, 3, 4, 5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:41.853] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.855] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.868] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.163] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.582] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:49.903] [Node 1] leader Node 5 tidak merespons PING -> leader dianggap mati
+[22:20:49.903] [Node 1] mulai ELECTION -> kirim ke Node [2, 3, 4, 5]
+[22:20:51.929] [Node 1] terima COORDINATOR -> leader sekarang Node 4

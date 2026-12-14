@@ -1,32 +1,39 @@
 import threading
 import time
 
-counter = 0
-lock = threading.Lock()
 jumlah_pesanan = 100
-pakai_lock = False
+lock = threading.Lock()
+counter = 0
 
-def worker():
+
+def worker(pakai_lock):
     global counter
     if pakai_lock:
         with lock:
             nilai = counter
-            time.sleep(0.001)
+            time.sleep(0.001)  # simulasi waktu proses pesanan, memperlebar celah race
             counter = nilai + 1
     else:
         nilai = counter
         time.sleep(0.001)
         counter = nilai + 1
 
-daftar_thread = []
-for i in range(jumlah_pesanan):
-    t = threading.Thread(target=worker)
-    daftar_thread.append(t)
 
-for t in daftar_thread:
-    t.start()
+def simulasi(pakai_lock):
+    global counter
+    counter = 0
+    daftar_thread = [threading.Thread(target=worker, args=(pakai_lock,)) for _ in range(jumlah_pesanan)]
+    mulai = time.perf_counter()
+    for t in daftar_thread:
+        t.start()
+    for t in daftar_thread:
+        t.join()
+    durasi = time.perf_counter() - mulai
+    print(f"Pakai lock: {pakai_lock} | Pesanan diproses: {counter} dari {jumlah_pesanan} | waktu {durasi:.3f} s")
+    return counter
 
-for t in daftar_thread:
-    t.join()
 
-print(f"Pakai lock: {pakai_lock} | Pesanan diproses: {counter} dari {jumlah_pesanan}")
+if __name__ == "__main__":
+    simulasi(pakai_lock=False)
+    hasil = simulasi(pakai_lock=True)
+    assert hasil == jumlah_pesanan, "dengan lock, counter harus tepat"

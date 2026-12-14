@@ -1,0 +1,9 @@
+# Run 1
+Pakai lock: False | Pesanan diproses: 9 dari 100 | waktu 0.014 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.163 s
+# Run 2
+Pakai lock: False | Pesanan diproses: 8 dari 100 | waktu 0.014 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.192 s
+# Run 3
+Pakai lock: False | Pesanan diproses: 9 dari 100 | waktu 0.015 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.155 s

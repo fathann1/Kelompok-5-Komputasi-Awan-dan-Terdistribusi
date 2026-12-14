@@ -1,0 +1,18 @@
+[22:20:41.134] [Node 4] hidup di port 5004
+[22:20:41.329] [Node 4] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:41.329] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:41.344] [Node 4] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:41.344] [Node 4] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:41.839] [Node 4] dapat OK dari Node [5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:41.869] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.870] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.871] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.135] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:42.149] [Node 4] dapat OK dari Node [5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:42.181] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.614] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:49.918] [Node 4] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:49.918] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:49.930] [Node 4] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:49.932] [Node 4] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:51.928] [Node 4] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR

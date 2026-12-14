@@ -66,3 +66,28 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 
 - Bagian `# TODO` di `order_simulator.py` dan `Dockerfile` sengaja dikosongkan — solusi yang identik persis antar kelompok (termasuk nama variabel, komentar) akan diperiksa lebih lanjut.
 - `JURNAL.md` wajib menunjukkan bukti nyata percobaan **sebelum** (race condition muncul) dan **sesudah** (`Lock()` dipasang) — bukan cuma klaim tanpa data pembanding.
+
+---
+
+## Analisis Kelompok 5
+
+### Hasil
+| Skenario | Pesanan tercatat | Waktu |
+|---|---|---|
+| Tanpa lock | 7–8 dari 100 (berubah tiap run) | ±0,013 s |
+| Dengan `threading.Lock()` | 100 dari 100 (konsisten) | ±0,16 s |
+
+Detail log ada di `JURNAL.md`, screenshot di `bukti/`.
+
+### Race condition dan perbaikannya
+Semua thread berbagi satu variabel `counter`. Operasi `counter = counter + 1` yang diselingi waktu proses pesanan tidak atomik: beberapa thread membaca nilai lama yang sama, lalu saling menimpa saat menulis (*lost update*). `threading.Lock()` menjadikan baca–ubah–tulis sebagai *critical section* yang dijalankan bergantian, sehingga tidak ada update yang hilang. Harganya, bagian tersebut menjadi serial (lebih lambat), jadi lock hanya dipasang di bagian yang menyentuh data bersama.
+
+### Kenapa threading, bukan proses OS per request
+Masalah FoodGo: setiap pesanan memicu proses OS baru (`fork()`). Setiap proses membawa ruang memori sendiri, interpreter Python sendiri, dan biaya pembuatan/context switch yang besar. Dengan 100 pesanan bersamaan, berarti ada 100 salinan overhead itu, sehingga memori habis.
+
+Thread berjalan di dalam **satu proses** dan berbagi heap serta interpreter yang sama. Tiap thread hanya butuh stack kecil, sehingga 100 pesanan cukup ditangani dengan 100 thread ringan di satu proses. Ini juga cocok dengan sifat beban kerjanya: memproses pesanan didominasi I/O (menunggu DB, payment, notifikasi). Saat I/O, GIL dilepas, jadi thread tetap berjalan konkuren secara efektif. Multiprocessing baru diperlukan untuk pekerjaan yang berat di CPU. Konsekuensi berbagi memori adalah risiko race condition, dan itu ditangani dengan `Lock`.
+
+Untuk produksi, satu thread per request juga sebaiknya dibatasi memakai *thread pool* (mis. `concurrent.futures.ThreadPoolExecutor`) supaya lonjakan pesanan tidak membuat ribuan thread.
+
+### Kenapa container
+Container membungkus program beserta runtime Python yang sama (`python:3.12-slim`), sehingga hasilnya identik di laptop mana pun. Berbeda dengan VM, container berbagi kernel host dan tidak membawa OS penuh, sehingga tetap selaras dengan tujuan menghemat resource server.

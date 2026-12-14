@@ -1,0 +1,12 @@
+[22:20:40.265] [Node 2] hidup di port 5002
+[22:20:40.822] [Node 2] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:40.823] [Node 2] mulai ELECTION -> kirim ke Node [3, 4, 5]
+[22:20:41.855] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.868] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.870] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.165] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.598] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:49.915] [Node 2] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:49.916] [Node 2] mulai ELECTION -> kirim ke Node [3, 4, 5]
+[22:20:51.928] [Node 2] dapat OK dari Node [3, 4] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:51.944] [Node 2] terima COORDINATOR -> leader sekarang Node 4

@@ -1,0 +1,10 @@
+# docker build -t foodgo-order-sim . && docker run --rm foodgo-order-sim
+# Run 1
+Pakai lock: False | Pesanan diproses: 13 dari 100 | waktu 0.017 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.116 s
+# Run 2
+Pakai lock: False | Pesanan diproses: 14 dari 100 | waktu 0.018 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.121 s
+# Run 3
+Pakai lock: False | Pesanan diproses: 12 dari 100 | waktu 0.015 s
+Pakai lock: True | Pesanan diproses: 100 dari 100 | waktu 0.118 s

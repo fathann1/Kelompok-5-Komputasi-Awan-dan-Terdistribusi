@@ -1,0 +1,16 @@
+[22:20:41.565] [Node 5] hidup di port 5005
+[22:20:41.837] [Node 5] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:41.838] [Node 5] terima ELECTION dari Node 4 -> balas OK, lalu ikut election
+[22:20:41.838] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.838] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:41.853] [Node 5] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:41.854] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.854] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:41.854] [Node 5] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:41.854] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.855] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:42.148] [Node 5] terima ELECTION dari Node 4 -> balas OK, lalu ikut election
+[22:20:42.148] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:42.149] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:42.565] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:42.565] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR

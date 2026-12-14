@@ -1,0 +1,75 @@
+# Gabungan log 5 node, diurutkan berdasarkan waktu
+# Skenario 1: node 1-5 dinyalakan berurutan (jeda 0,3 s)
+# Skenario 2: Node 5 (leader) dimatikan pada 22:20:49.864
+[22:20:39.816] [Node 1] hidup di port 5001
+[22:20:40.265] [Node 2] hidup di port 5002
+[22:20:40.699] [Node 3] hidup di port 5003
+[22:20:40.816] [Node 1] mulai ELECTION -> kirim ke Node [2, 3, 4, 5]
+[22:20:40.822] [Node 2] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:40.823] [Node 2] mulai ELECTION -> kirim ke Node [3, 4, 5]
+[22:20:40.824] [Node 3] mulai ELECTION -> kirim ke Node [4, 5]
+[22:20:40.824] [Node 3] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:40.829] [Node 3] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:41.134] [Node 4] hidup di port 5004
+[22:20:41.329] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:41.329] [Node 4] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:41.344] [Node 4] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:41.344] [Node 4] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:41.565] [Node 5] hidup di port 5005
+[22:20:41.837] [Node 5] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:41.838] [Node 1] dapat OK dari Node [2, 3, 4, 5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:41.838] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.838] [Node 5] terima ELECTION dari Node 4 -> balas OK, lalu ikut election
+[22:20:41.838] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:41.839] [Node 4] dapat OK dari Node [5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:41.853] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.853] [Node 5] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:41.854] [Node 3] dapat OK dari Node [4, 5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:41.854] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.854] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:41.854] [Node 5] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:41.854] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:41.855] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.855] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.855] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:41.868] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.868] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.868] [Node 3] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.869] [Node 3] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.869] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.870] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.870] [Node 3] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.870] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:41.871] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.135] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:42.148] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:42.148] [Node 5] terima ELECTION dari Node 4 -> balas OK, lalu ikut election
+[22:20:42.149] [Node 4] dapat OK dari Node [5] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:42.149] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:42.163] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.165] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.179] [Node 3] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.181] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.565] [Node 5] mulai ELECTION -> kirim ke Node []
+[22:20:42.565] [Node 5] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:42.582] [Node 1] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.598] [Node 2] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.600] [Node 3] terima COORDINATOR -> leader sekarang Node 5
+[22:20:42.614] [Node 4] terima COORDINATOR -> leader sekarang Node 5
+[22:20:49.903] [Node 1] leader Node 5 tidak merespons PING -> leader dianggap mati
+[22:20:49.903] [Node 1] mulai ELECTION -> kirim ke Node [2, 3, 4, 5]
+[22:20:49.915] [Node 2] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:49.916] [Node 2] mulai ELECTION -> kirim ke Node [3, 4, 5]
+[22:20:49.916] [Node 3] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:49.917] [Node 3] mulai ELECTION -> kirim ke Node [4, 5]
+[22:20:49.918] [Node 4] mulai ELECTION -> kirim ke Node [5]
+[22:20:49.918] [Node 4] terima ELECTION dari Node 2 -> balas OK, lalu ikut election
+[22:20:49.930] [Node 3] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:49.930] [Node 4] terima ELECTION dari Node 3 -> balas OK, lalu ikut election
+[22:20:49.932] [Node 4] terima ELECTION dari Node 1 -> balas OK, lalu ikut election
+[22:20:51.928] [Node 2] dapat OK dari Node [3, 4] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:51.928] [Node 4] tidak ada node lebih tinggi yang merespons -> SAYA LEADER, broadcast COORDINATOR
+[22:20:51.929] [Node 1] terima COORDINATOR -> leader sekarang Node 4
+[22:20:51.944] [Node 2] terima COORDINATOR -> leader sekarang Node 4
+[22:20:51.944] [Node 3] dapat OK dari Node [4] -> berhenti mencalonkan diri, tunggu COORDINATOR
+[22:20:51.945] [Node 3] terima COORDINATOR -> leader sekarang Node 4
