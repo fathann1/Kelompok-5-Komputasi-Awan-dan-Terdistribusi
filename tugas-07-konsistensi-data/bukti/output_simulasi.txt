@@ -1,0 +1,32 @@
+
+========== Skenario 1: TANPA jaminan konsistensi (eventual murni) ==========
+[t= 0.0s] Pelanggan top-up Rp50.000 lewat Jakarta (saldo awal Rp20.000)
+[t= 0.0s] Jakarta: tulis saldo pelanggan-42 = Rp70,000 (versi 2)
+[t= 0.5s] Pelanggan memesan makanan Rp45,000 lewat Bandung
+[t= 0.5s] Bandung: saldo terbaca Rp20,000 (versi 1) < Rp45,000 -> PESANAN DITOLAK
+[t= 2.0s] Bandung: replikasi dari Jakarta tiba -> saldo pelanggan-42 = Rp70,000 (versi 2)
+[t= 2.5s] Akhirnya konsisten: Jakarta=(70000, 2), Bandung=(70000, 2), tapi pesanan sudah terlanjur ditolak
+
+========== Skenario 2: DENGAN Read-Your-Writes (tunggu replikasi) ==========
+[t= 0.0s] Pelanggan top-up Rp50.000 lewat Jakarta (saldo awal Rp20.000)
+[t= 0.0s] Jakarta: tulis saldo pelanggan-42 = Rp70,000 (versi 2)
+[t= 0.0s] Aplikasi menyimpan session token: versi_terakhir = 2
+[t= 0.5s] Pelanggan memesan makanan Rp45,000 lewat Bandung, membawa token versi 2
+[t= 0.5s] Bandung: versi lokal 1 < token 2 -> data basi, tunggu replikasi (maks 3.0s)
+[t= 2.0s] Bandung: replikasi dari Jakarta tiba -> saldo pelanggan-42 = Rp70,000 (versi 2)[t= 2.0s] Bandung: saldo terbaca Rp70,000 (versi 2) >= Rp45,000 -> PESANAN DITERIMA
+
+
+========== Skenario 3: Read-Your-Writes, batas tunggu 0,5 s (diteruskan ke Jakarta) ==========
+[t= 0.0s] Pelanggan top-up Rp50.000 lewat Jakarta (saldo awal Rp20.000)
+[t= 0.0s] Jakarta: tulis saldo pelanggan-42 = Rp70,000 (versi 2)
+[t= 0.0s] Aplikasi menyimpan session token: versi_terakhir = 2
+[t= 0.5s] Pelanggan memesan makanan Rp45,000 lewat Bandung, membawa token versi 2
+[t= 0.5s] Bandung: versi lokal 1 < token 2 -> data basi, tunggu replikasi (maks 0.5s)
+[t= 1.0s] Bandung: replikasi belum tiba dalam batas waktu -> baca diteruskan ke Jakarta
+[t= 1.0s] Bandung: saldo terbaca Rp70,000 (versi 2) >= Rp45,000 -> PESANAN DITERIMA
+[t= 2.0s] Bandung: replikasi dari Jakarta tiba -> saldo pelanggan-42 = Rp70,000 (versi 2)
+
+========== Ringkasan ==========
+Naif                          : pesanan DITOLAK
+Read-Your-Writes (tunggu)     : pesanan diterima
+Read-Your-Writes (ke Jakarta) : pesanan diterima

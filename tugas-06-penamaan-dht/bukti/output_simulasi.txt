@@ -1,0 +1,62 @@
+
+=== Ring awal (m=8, ruang ID 0-255) ===
+  Node-A   id= 40  tanggung jawab (209, 40]  -> KURIR-002(h=6)
+  Node-E   id= 65  tanggung jawab (40, 65]  -> KURIR-005(h=43), KURIR-004(h=53), KURIR-001(h=65)
+  Node-B   id= 89  tanggung jawab (65, 89]  -> -
+  Node-D   id=196  tanggung jawab (89, 196]  -> KURIR-007(h=101), KURIR-008(h=105), KURIR-003(h=107), KURIR-006(h=180)
+  Node-C   id=209  tanggung jawab (196, 209]  -> -
+
+Finger table Node-A (finger[i] = successor(id + 2^i)):
+  i=0  start= 41  -> Node-E(65)
+  i=1  start= 42  -> Node-E(65)
+  i=2  start= 44  -> Node-E(65)
+  i=3  start= 48  -> Node-E(65)
+  i=4  start= 56  -> Node-E(65)
+  i=5  start= 72  -> Node-B(89)
+  i=6  start=104  -> Node-D(196)
+  i=7  start=168  -> Node-D(196)
+
+Lookup (dimulai dari node dengan ID terkecil):
+  lookup(KURIR-001) hash=65: Node-A(40) -> Node-E(65)  => disimpan di Node-E(65), IP 10.0.1.15
+  lookup(KURIR-002) hash=6: Node-A(40) -> Node-D(196) -> Node-C(209)  => disimpan di Node-A(40), IP 10.0.2.33
+  lookup(KURIR-003) hash=107: Node-A(40) -> Node-B(89) -> Node-D(196)  => disimpan di Node-D(196), IP 10.0.3.7
+  lookup(KURIR-004) hash=53: Node-A(40) -> Node-E(65)  => disimpan di Node-E(65), IP 10.0.4.21
+  lookup(KURIR-005) hash=43: Node-A(40) -> Node-E(65)  => disimpan di Node-E(65), IP 10.0.5.9
+  lookup(KURIR-006) hash=180: Node-A(40) -> Node-B(89) -> Node-D(196)  => disimpan di Node-D(196), IP 10.0.6.44
+  lookup(KURIR-007) hash=101: Node-A(40) -> Node-B(89) -> Node-D(196)  => disimpan di Node-D(196), IP 10.0.7.12
+  lookup(KURIR-008) hash=105: Node-A(40) -> Node-B(89) -> Node-D(196)  => disimpan di Node-D(196), IP 10.0.8.30
+
+=== IP kurir berubah: KURIR-003 pindah jaringan ===
+  update cukup ke node penanggung jawab Node-D(196), node lain tidak perlu tahu
+  lookup(KURIR-003) hash=107: Node-A(40) -> Node-B(89) -> Node-D(196)  => disimpan di Node-D(196), IP 172.16.9.88
+
+=== JOIN: Node-N bergabung ===
+  Node-N(114) masuk di antara Node-B(89) dan Node-D(196)
+  key yang pindah dari Node-D(196) ke Node-N(114): ['KURIR-003', 'KURIR-007', 'KURIR-008']
+
+=== Ring setelah Node-N join ===
+  Node-A   id= 40  tanggung jawab (209, 40]  -> KURIR-002(h=6)
+  Node-E   id= 65  tanggung jawab (40, 65]  -> KURIR-005(h=43), KURIR-004(h=53), KURIR-001(h=65)
+  Node-B   id= 89  tanggung jawab (65, 89]  -> -
+  Node-N   id=114  tanggung jawab (89, 114]  -> KURIR-007(h=101), KURIR-008(h=105), KURIR-003(h=107)
+  Node-D   id=196  tanggung jawab (114, 196]  -> KURIR-006(h=180)
+  Node-C   id=209  tanggung jawab (196, 209]  -> -
+  lookup(KURIR-003) hash=107: Node-A(40) -> Node-B(89) -> Node-N(114)  => disimpan di Node-N(114), IP 172.16.9.88
+  lookup(KURIR-007) hash=101: Node-A(40) -> Node-B(89) -> Node-N(114)  => disimpan di Node-N(114), IP 10.0.7.12
+  lookup(KURIR-008) hash=105: Node-A(40) -> Node-B(89) -> Node-N(114)  => disimpan di Node-N(114), IP 10.0.8.30
+
+=== LEAVE: Node-E keluar ===
+  Node-E(65) keluar, seluruh key-nya diambil alih successor-nya Node-B(89)
+  key yang pindah: ['KURIR-001', 'KURIR-004', 'KURIR-005']
+
+=== Ring setelah Node-E leave ===
+  Node-A   id= 40  tanggung jawab (209, 40]  -> KURIR-002(h=6)
+  Node-B   id= 89  tanggung jawab (40, 89]  -> KURIR-005(h=43), KURIR-004(h=53), KURIR-001(h=65)
+  Node-N   id=114  tanggung jawab (89, 114]  -> KURIR-007(h=101), KURIR-008(h=105), KURIR-003(h=107)
+  Node-D   id=196  tanggung jawab (114, 196]  -> KURIR-006(h=180)
+  Node-C   id=209  tanggung jawab (196, 209]  -> -
+  lookup(KURIR-001) hash=65: Node-A(40) -> Node-B(89)  => disimpan di Node-B(89), IP 10.0.1.15
+  lookup(KURIR-004) hash=53: Node-A(40) -> Node-B(89)  => disimpan di Node-B(89), IP 10.0.4.21
+  lookup(KURIR-005) hash=43: Node-A(40) -> Node-B(89)  => disimpan di Node-B(89), IP 10.0.5.9
+
+Self-check: semua kurir tersimpan di successor yang benar dan tidak ada IP yang hilang.

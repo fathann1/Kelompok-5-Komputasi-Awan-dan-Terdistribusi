@@ -1,12 +1,61 @@
 # Jurnal Proses — Tugas 6
 
+## [diskusi 1] — Memahami Chord dan pembagian tugas
+- Peserta: Gusti Rifan, Gde Andika Ananta Putra, Dyandra Alifyan Nugroho, Muhammad Rajwa Al Fathan Koessaputra.
+- Media: **[tatap muka / online]**
+- Poin diskusi:
+  - Masalah FoodGo: IP kurir sering berubah, dan dibutuhkan pemetaan ID Kurir → IP tanpa server pusat.
+  - Membandingkan tabel pusat, DNS, dan DHT. Tabel pusat menjadi single point of failure, DNS bermasalah dengan cache untuk IP yang sering berubah, sedangkan DHT menyebar tanggung jawab ke banyak node.
+  - Skeleton `src/chord_simulation.py` tidak ada di repo, sehingga fungsi hash dan struktur ring juga harus dibuat sendiri.
+- Pembagian tugas:
+  - **[nama]** → hashing dan struktur ring (successor, predecessor, finger table).
+  - **[nama]** → `find_successor` / `lookup`.
+  - **[nama]** → `join` dan `leave`.
+  - **[nama]** → diagram ring, penelusuran manual, dan analisis README.
+
 ## Implementasi find_successor
-- Kesalahan pertama yang ditemui (mis. lupa wrap-around di ring): ...
-- Cara memperbaikinya: ...
+- Hal yang perlu diwaspadai, yaitu wrap-around: perbandingan interval biasa (`a < x <= b`) gagal untuk interval yang melewati 0. Contohnya, Node-A (40) bertanggung jawab atas (209, 40], yang mencakup 210–255 dan 0–40. Dengan perbandingan biasa, KURIR-002 (hash 6) tidak akan ditemukan pemiliknya. Karena itu dibuat fungsi `di_antara(x, a, b)` yang membedakan dua kasus. Jika `a < b`, interval normal. Jika tidak, interval melewati 0, sehingga `x > a or x <= b`. Fungsi ini dipakai di lookup, finger table, dan join.
+- Kesalahan yang ditemui kelompok: **[tulis kesalahan yang benar-benar dialami, dan cara memperbaikinya]**
+- Nama node pertama untuk uji join (Node-F, hash 88) dan leave (Node-C, hash 209) ternyata tidak memindahkan key apa pun, karena tidak ada kurir di interval mereka. Uji diganti ke Node-N (114) dan Node-E (65) supaya perpindahan key terlihat.
 
 ## Skenario join/leave
-- Hasil sebelum & sesudah node baru bergabung: ...
-- Hasil sebelum & sesudah node keluar: ...
+Output lengkap ada di `bukti/output_simulasi.txt`.
+
+- **Join, Node-N (114) bergabung:**
+
+  | Kurir (hash) | Sebelum | Sesudah |
+  |---|---|---|
+  | KURIR-007 (101) | Node-D (196) | **Node-N (114)** |
+  | KURIR-008 (105) | Node-D (196) | **Node-N (114)** |
+  | KURIR-003 (107) | Node-D (196) | **Node-N (114)** |
+  | KURIR-006 (180) | Node-D (196) | Node-D (196), tetap |
+
+  Hanya key di interval (89, 114] yang pindah. Node lain tidak terpengaruh.
+
+- **Leave, Node-E (65) keluar:**
+
+  | Kurir (hash) | Sebelum | Sesudah |
+  |---|---|---|
+  | KURIR-005 (43) | Node-E (65) | **Node-B (89)** |
+  | KURIR-004 (53) | Node-E (65) | **Node-B (89)** |
+  | KURIR-001 (65) | Node-E (65) | **Node-B (89)** |
+
+  Successor Node-E (Node-B) mengambil alih semuanya, dan IP tidak ada yang hilang (dibuktikan oleh self-check di akhir program).
+
+- **Tambahan, IP kurir berubah:** KURIR-003 pindah ke `172.16.9.88`. Update hanya dikirim ke Node-D (penanggung jawabnya), dan lookup berikutnya langsung mengembalikan IP baru.
+
+## Review Silang
+* **[nama] mengomentari bagian [nama] (hashing & struktur ring):**
+  **[isi komentar]**
+
+* **[nama] mengomentari bagian [nama] (lookup):**
+  **[isi komentar]**
+
+* **[nama] mengomentari bagian [nama] (join & leave):**
+  **[isi komentar]**
+
+* **[nama] mengomentari bagian [nama] (diagram & analisis):**
+  **[isi komentar]**
 
 ## Log Penggunaan AI (Level 2)
 
@@ -14,4 +63,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 2026-12-14 | Claude Code | Meminta bantuan mengerjakan Tugas 6 (skeleton `src/chord_simulation.py` tidak tersedia di repo; penggunaan AI untuk kode atas izin dosen) | Membuat `src/chord_simulation.py` (hashing, ring, finger table, lookup, join, leave), menjalankan simulasi, serta menyusun draf analisis README, diagram ring, penelusuran manual, dan kerangka jurnal | **[...]** |
