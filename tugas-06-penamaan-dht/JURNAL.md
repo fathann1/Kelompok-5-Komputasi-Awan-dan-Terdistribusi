@@ -46,19 +46,15 @@ Output lengkap ada di `bukti/output_simulasi.txt`.
 
 ## Review Silang
 * **Muhammad Rajwa Al Fathan Koessaputra mengomentari bagian Gusti Rifan (hashing & struktur ring):**
-
   Penggunaan fungsi hash dan struktur ring sudah sesuai dengan konsep Chord. Pembagian successor, predecessor, dan finger table membantu setiap node mengetahui posisi node lain dalam jaringan. Penanganan wrap-around juga penting karena pencarian dalam ring tidak selalu berjalan secara berurutan dari ID kecil ke besar. Saran: tambahkan penjelasan atau contoh perhitungan hash agar proses pemetaan ID kurir dan node lebih mudah dipahami.
 
 * **Gusti Rifan mengomentari bagian Gde Andika Ananta Putra (lookup):**
-
-Fungsi find_successor dan lookup sudah sesuai dengan tujuan Chord, yaitu menemukan node yang bertanggung jawab atas suatu key tanpa harus menggunakan server pusat. Penanganan interval yang melewati angka 0 juga sudah diperhatikan sehingga key tetap bisa ditemukan meskipun terjadi wrap-around. Saran: tambahkan pengujian lookup untuk beberapa key yang berada di dekat batas ring agar hasil pencarian semakin meyakinkan.
+  Fungsi find_successor dan lookup sudah sesuai dengan tujuan Chord, yaitu menemukan node yang bertanggung jawab atas suatu key tanpa harus menggunakan server pusat. Penanganan interval yang melewati angka 0 juga sudah diperhatikan sehingga key tetap bisa ditemukan meskipun terjadi wrap-around. Saran: tambahkan pengujian lookup untuk beberapa key yang berada di dekat batas ring agar hasil pencarian semakin meyakinkan.
 
 * **Gde Andika Ananta Putra mengomentari bagian Dyandra Alifyan Nugroho (join & leave):**
-
   Proses join dan leave sudah menunjukkan bagaimana node dapat bergabung atau keluar dari ring tanpa harus mengatur ulang seluruh jaringan. Perpindahan key saat Node-N bergabung dan Node-E keluar juga terlihat dari hasil simulasi. Saran: tambahkan pengujian ketika beberapa node bergabung atau keluar secara berurutan untuk memastikan successor dan pembagian key tetap benar setelah perubahan struktur ring.
 
 * **Dyandra Alifyan Nugroho mengomentari bagian Muhammad Rajwa Al Fathan Koessaputra (diagram & analisis):**
-
   Diagram ring dan penelusuran manual membantu memahami hubungan antar-node serta proses pencarian key dalam Chord. Analisis juga sudah dikaitkan dengan permasalahan FoodGo, khususnya kebutuhan pemetaan ID kurir ke IP tanpa bergantung pada satu server pusat. Saran: pastikan diagram menunjukkan perubahan posisi node sebelum dan sesudah join/leave agar perpindahan tanggung jawab key lebih mudah dilihat.
 
 ## Log Penggunaan AI (Level 2)
