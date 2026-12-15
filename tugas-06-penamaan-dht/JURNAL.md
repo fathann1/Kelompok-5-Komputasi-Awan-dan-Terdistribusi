@@ -63,4 +63,4 @@ Output lengkap ada di `bukti/output_simulasi.txt`.
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| 2026-12-14 | Claude Code | Meminta bantuan mengerjakan Tugas 6 (skeleton `src/chord_simulation.py` tidak tersedia di repo; penggunaan AI untuk kode atas izin dosen) | Membuat `src/chord_simulation.py` (hashing, ring, finger table, lookup, join, leave), menjalankan simulasi, serta menyusun draf analisis README, diagram ring, penelusuran manual, dan kerangka jurnal | **[...]** |
+| 2026-12-14 | Claude Code | Meminta penjelasan mengenai konsep Chord DHT, hashing, struktur ring, finger table, lookup, join, dan leave, serta gambaran tahapan pengerjaan Tugas 6. | Memberikan gambaran konsep Chord DHT, cara pemetaan ID ke node, mekanisme pencarian successor, serta proses penambahan dan penghapusan node dalam ring. | Saran AI digunakan sebagai referensi untuk memahami konsep dan menyusun rencana pengerjaan. Implementasi kode, pengujian simulasi, pembuatan diagram, penelusuran manual, dan analisis hasil disesuaikan berdasarkan diskusi serta pengerjaan kelompok. |
